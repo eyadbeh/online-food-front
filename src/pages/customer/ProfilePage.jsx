@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -15,7 +15,9 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import LogoutIcon from '@mui/icons-material/Logout';
 import EditIcon from '@mui/icons-material/Edit';
 import LockIcon from '@mui/icons-material/Lock';
-import { logoutUser } from '../../store/authSlice';
+import { usersApi } from '../../services/api';
+import { fetchMe, logoutUser } from '../../store/authSlice';
+import { toast } from 'react-toastify';
 import Loading from '../../components/common/Loading';
 import ErrorState from '../../components/common/ErrorState';
 
@@ -45,21 +47,45 @@ export default function ProfilePage() {
     reset: resetPassword,
   } = useForm();
 
-  const handleSaveProfile = (data) => {
-    setSuccess(t('profile.saved'));
-    setEditMode(false);
+  const handleSaveProfile = async (formData) => {
+    try {
+      await usersApi.updateMe({
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        phone: formData.phone,
+      });
+      await dispatch(fetchMe());
+      toast.success(t('profile.saved'));
+      setEditMode(false);
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || t('common.error'));
+    }
   };
 
-  const handleChangePassword = (data) => {
-    setSuccess(t('profile.passwordChanged'));
-    setPasswordMode(false);
-    resetPassword();
+  const handleChangePassword = async (data) => {
+    try {
+      await usersApi.changePassword({
+        currentPassword: data.currentPassword,
+        newPassword: data.newPassword,
+      });
+      toast.success(t('profile.passwordChanged'));
+      setPasswordMode(false);
+      resetPassword();
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || t('common.error'));
+    }
   };
 
   const handleLogout = () => {
     dispatch(logoutUser());
     navigate('/login');
   };
+
+  useEffect(() => {
+    if (isAuthenticated && !user) {
+      dispatch(fetchMe());
+    }
+  }, [dispatch, isAuthenticated, user]);
 
   const formatDate = (dateStr) => {
     if (!dateStr) return '';

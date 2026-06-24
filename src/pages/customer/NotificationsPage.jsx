@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import {
-  Box, Container, Typography, Button, Card, CardContent, Stack, Pagination,
+  Box, Container, Typography, Button, IconButton, Card, CardContent, Stack, Pagination,
 } from '@mui/material';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import InfoIcon from '@mui/icons-material/Info';
@@ -10,8 +10,9 @@ import WarningIcon from '@mui/icons-material/Warning';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import ErrorIcon from '@mui/icons-material/Error';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import DeleteIcon from '@mui/icons-material/Delete';
 import {
-  fetchNotifications, markNotificationRead, markAllNotificationsRead, addNotification,
+  fetchNotifications, markNotificationRead, markAllNotificationsRead, deleteNotification, addNotification,
 } from '../../store/notificationsSlice';
 import { SOCKET_EVENTS } from '../../constants';
 import { useSocket } from '../../hooks/useSocket';
@@ -45,8 +46,8 @@ export default function NotificationsPage() {
 
   useEffect(() => {
     if (!socket) return;
-    const handler = (notification) => {
-      dispatch(addNotification(notification));
+    const handler = (data) => {
+      dispatch(addNotification(data.notification));
     };
     socket.on(SOCKET_EVENTS.NOTIFICATION_RECEIVED, handler);
     return () => socket.off(SOCKET_EVENTS.NOTIFICATION_RECEIVED, handler);
@@ -58,6 +59,11 @@ export default function NotificationsPage() {
 
   const handleMarkAllRead = async () => {
     await dispatch(markAllNotificationsRead());
+  };
+
+  const handleDeleteNotification = async (id, e) => {
+    e.stopPropagation();
+    await dispatch(deleteNotification(id));
   };
 
   const getTimeAgo = (dateStr) => {
@@ -101,15 +107,17 @@ export default function NotificationsPage() {
             </Typography>
           )}
         </Stack>
-        {unreadCount > 0 && (
-          <Button
-            startIcon={<MarkEmailReadIcon />}
-            onClick={handleMarkAllRead}
-            size="small"
-          >
-            {t('notifications.markAllRead')}
-          </Button>
-        )}
+        <Stack direction="row" spacing={1}>
+          {unreadCount > 0 && (
+            <Button
+              startIcon={<MarkEmailReadIcon />}
+              onClick={handleMarkAllRead}
+              size="small"
+            >
+              {t('notifications.markAllRead')}
+            </Button>
+          )}
+        </Stack>
       </Stack>
 
       {notifications.length === 0 ? (
@@ -151,6 +159,13 @@ export default function NotificationsPage() {
                           {getTimeAgo(notification.createdAt)}
                         </Typography>
                       </Box>
+                      <IconButton
+                        size="small"
+                        color="error"
+                        onClick={(e) => handleDeleteNotification(notifId, e)}
+                      >
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
                     </Stack>
                   </CardContent>
                 </Card>

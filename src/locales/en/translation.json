@@ -53,7 +53,8 @@
     "removeFromWishlist": "Remove from Wishlist",
     "quantity": "Quantity",
     "inStock": "In Stock",
-    "outOfStock": "Out of Stock"
+    "outOfStock": "Out of Stock",
+    "reviewSubmitted": "Review submitted successfully"
   },
   "cart": {
     "title": "Shopping Cart",
@@ -67,7 +68,8 @@
     "clear": "Clear Cart",
     "itemAdded": "Item added to cart",
     "itemRemoved": "Item removed",
-    "cartCleared": "Cart cleared"
+    "cartCleared": "Cart cleared",
+    "add": "Add to Cart"
   },
   "checkout": {
     "title": "Checkout",
@@ -84,7 +86,9 @@
     "review": "Review Order",
     "placeOrder": "Place Order",
     "orderSuccess": "Order placed successfully!",
-    "orderFailed": "Failed to place order"
+    "orderFailed": "Failed to place order",
+    "validate": "Validate Order",
+    "validateClick": "Click validate to review your order totals"
   },
   "order": {
     "title": "My Orders",
@@ -98,6 +102,16 @@
     "cancel": "Cancel Order",
     "cancelConfirm": "Are you sure you want to cancel this order?",
     "tracking": "Order Tracking"
+  },
+  "orders": {
+    "title": "My Orders",
+    "empty": "No orders yet",
+    "items": "Items",
+    "address": "Delivery Address",
+    "statusTimeline": "Status Timeline",
+    "track": "Track Order",
+    "cancelTitle": "Cancel Order",
+    "cancelConfirm": "Are you sure you want to cancel this order?"
   },
   "status": {
     "placed": "Placed",
@@ -129,6 +143,8 @@
     "loginWithGitHub": "Continue with GitHub",
     "verifyEmail": "Verify your email",
     "verifySent": "A verification email has been sent",
+    "verificationSent": "Verification email sent! Please check your inbox.",
+    "completingLogin": "Completing login...",
     "resetSent": "If that email exists, a reset link has been sent"
   },
   "profile": {
@@ -137,7 +153,18 @@
     "changePassword": "Change Password",
     "currentPassword": "Current Password",
     "newPassword": "New Password",
-    "saved": "Profile updated"
+    "saved": "Profile updated",
+    "personalInfo": "Personal Information",
+    "memberSince": "Member since",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "phone": "Phone",
+    "email": "Email",
+    "passwordChanged": "Password changed successfully",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "confirmPassword": "Confirm Password",
+    "passwordMismatch": "Passwords do not match",
+    "passwordInfo": "Update your password regularly to keep your account secure."
   },
   "address": {
     "title": "My Addresses",
@@ -155,16 +182,82 @@
     "default": "Set as Default",
     "save": "Save Address"
   },
+  "addresses": {
+    "title": "My Addresses",
+    "add": "Add Address",
+    "edit": "Edit",
+    "empty": "No addresses added yet",
+    "default": "Default",
+    "setDefault": "Set as Default",
+    "deleteTitle": "Delete Address",
+    "deleteConfirm": "Are you sure you want to delete this address?",
+    "street": "Street",
+    "building": "Building",
+    "floor": "Floor",
+    "apartment": "Apartment",
+    "phone": "Phone",
+    "zone": "Delivery Zone",
+    "isDefault": "Set as default address"
+  },
   "wishlist": {
     "title": "My Wishlist",
     "empty": "Your wishlist is empty",
-    "browse": "Browse Menu"
+    "browse": "Browse Menu",
+    "browseMenu": "Browse Menu",
+    "removeTitle": "Remove from Wishlist",
+    "removeConfirm": "Are you sure you want to remove this item from your wishlist?"
   },
   "notifications": {
     "title": "Notifications",
     "empty": "No notifications",
     "markAllRead": "Mark All Read",
-    "markRead": "Mark as Read"
+    "markRead": "Mark as Read",
+    "justNow": "Just now",
+    "minutesAgo_one": "{{count}} minute ago",
+    "minutesAgo_other": "{{count}} minutes ago",
+    "hoursAgo_one": "{{count}} hour ago",
+    "hoursAgo_other": "{{count}} hours ago",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "unread": "unread"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "totalRevenue": "Total Revenue",
+    "totalOrders": "Total Orders",
+    "productsCount": "Products",
+    "usersCount": "Users",
+    "revenuePerDay": "Revenue Per Day",
+    "topProducts": "Top Products",
+    "orderStatus": "Order Status"
+  },
+  "users": {
+    "title": "Users",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noUsers": "No users found"
+  },
+  "settings": {
+    "title": "Settings",
+    "updated": "Settings updated successfully",
+    "restaurantInfo": "Restaurant Information",
+    "nameEn": "Name (English)",
+    "nameAr": "Name (Arabic)",
+    "logo": "Logo URL",
+    "supportEmail": "Support Email",
+    "supportPhone": "Support Phone",
+    "workingHours": "Working Hours",
+    "socialLinks": "Social Media Links",
+    "facebookUrl": "Facebook URL",
+    "instagramUrl": "Instagram URL",
+    "twitterUrl": "Twitter URL",
+    "tiktokUrl": "TikTok URL",
+    "aiSettings": "AI Settings",
+    "aiEnabled": "Enable AI Assistant"
   },
   "admin": {
     "dashboard": "Dashboard",
@@ -177,7 +270,9 @@
     "faqs": "FAQs",
     "settings": "Settings",
     "auditLogs": "Audit Logs",
-    "analytics": "Analytics"
+    "analytics": "Analytics",
+    "knowledgeBase": "Knowledge Base",
+    "admins": "Admins"
   },
   "common": {
     "save": "Save",
@@ -195,7 +290,15 @@
     "yes": "Yes",
     "no": "No",
     "back": "Back",
-    "next": "Next"
+    "next": "Next",
+    "none": "None",
+    "required": "This field is required",
+    "saving": "Saving...",
+    "success": "Success",
+    "actions": "Actions",
+    "status": "Status",
+    "optional": "Optional",
+    "name": "Name"
   },
   "footer": {
     "rights": "All rights reserved",
@@ -207,6 +310,44 @@
   "chatbot": {
     "title": "AI Assistant",
     "placeholder": "Ask about our menu...",
-    "welcome": "Hello! I'm the AI assistant. Ask me about our menu, recommendations, or restaurant info!"
+    "welcome": "Hello! I'm the AI assistant. Ask me about our menu, recommendations, or restaurant info!",
+    "inputPlaceholder": "Type a message...",
+    "open": "Open chat"
+  },
+  "knowledgeBase": {
+    "title": "Knowledge Base",
+    "create": "Create Entry",
+    "edit": "Edit Entry",
+    "delete": "Delete Entry",
+    "titleField": "Title",
+    "content": "Content",
+    "active": "Active",
+    "inactive": "Inactive",
+    "noEntries": "No knowledge base entries found",
+    "deleteConfirm": "Are you sure you want to delete this entry?"
+  },
+  "admins": {
+    "title": "Admin Management",
+    "create": "Create Admin",
+    "edit": "Edit Admin",
+    "delete": "Delete Admin",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "password": "Password",
+    "noAdmins": "No admin users found",
+    "deleteConfirm": "Are you sure you want to remove this admin?"
+  },
+  "notFound": {
+    "title": "404 - Page Not Found",
+    "message": "The page you are looking for does not exist.",
+    "goHome": "Go Home"
+  },
+  "orderTracking": {
+    "title": "Order Tracking",
+    "orderId": "Order ID",
+    "status": "Status",
+    "timeline": "Timeline",
+    "noTracking": "No tracking information available"
   }
 }

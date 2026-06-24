@@ -8,6 +8,7 @@ import {
 } from '@mui/material';
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
 import CancelIcon from '@mui/icons-material/Cancel';
+import NearMeIcon from '@mui/icons-material/NearMe';
 import { fetchOrders, cancelOrder } from '../../store/ordersSlice';
 import { SOCKET_EVENTS } from '../../constants';
 import { useSocket } from '../../hooks/useSocket';
@@ -174,8 +175,18 @@ export default function OrdersPage() {
                           ))}
                         </Stepper>
 
-                        {canCancel && (
-                          <Stack direction="row" justifyContent="flex-end" sx={{ mt: 2 }}>
+                        <Stack direction="row" justifyContent="flex-end" spacing={1} sx={{ mt: 2 }}>
+                          <Button
+                            variant="outlined"
+                            startIcon={<NearMeIcon />}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/account/orders/${orderId}/tracking`);
+                            }}
+                          >
+                            {t('orders.track')}
+                          </Button>
+                          {canCancel && (
                             <Button
                               color="error"
                               variant="outlined"
@@ -187,8 +198,8 @@ export default function OrdersPage() {
                             >
                               {t('orders.cancel')}
                             </Button>
-                          </Stack>
-                        )}
+                          )}
+                        </Stack>
                       </Box>
                     )}
                   </CardContent>

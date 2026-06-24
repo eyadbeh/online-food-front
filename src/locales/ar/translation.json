@@ -53,7 +53,8 @@
     "removeFromWishlist": "إزالة من المفضلة",
     "quantity": "الكمية",
     "inStock": "متوفر",
-    "outOfStock": "غير متوفر"
+    "outOfStock": "غير متوفر",
+    "reviewSubmitted": "تم إرسال التقييم بنجاح"
   },
   "cart": {
     "title": "سلة التسوق",
@@ -67,7 +68,8 @@
     "clear": "تفريغ السلة",
     "itemAdded": "تمت إضافة العنصر إلى السلة",
     "itemRemoved": "تمت إزالة العنصر",
-    "cartCleared": "تم تفريغ السلة"
+    "cartCleared": "تم تفريغ السلة",
+    "add": "أضف إلى السلة"
   },
   "checkout": {
     "title": "إتمام الشراء",
@@ -84,7 +86,9 @@
     "review": "مراجعة الطلب",
     "placeOrder": "تأكيد الطلب",
     "orderSuccess": "تم تقديم الطلب بنجاح!",
-    "orderFailed": "فشل تقديم الطلب"
+    "orderFailed": "فشل تقديم الطلب",
+    "validate": "التحقق من الطلب",
+    "validateClick": "انقر للتحقق لمراجعة إجمالي الطلب"
   },
   "order": {
     "title": "طلباتي",
@@ -98,6 +102,16 @@
     "cancel": "إلغاء الطلب",
     "cancelConfirm": "هل أنت متأكد من إلغاء هذا الطلب؟",
     "tracking": "تتبع الطلب"
+  },
+  "orders": {
+    "title": "طلباتي",
+    "empty": "لا توجد طلبات بعد",
+    "items": "المواد",
+    "address": "عنوان التوصيل",
+    "statusTimeline": "الجدول الزمني للحالة",
+    "track": "تتبع الطلب",
+    "cancelTitle": "إلغاء الطلب",
+    "cancelConfirm": "هل أنت متأكد من إلغاء هذا الطلب؟"
   },
   "status": {
     "placed": "تم التقديم",
@@ -129,6 +143,8 @@
     "loginWithGitHub": "المتابعة عبر GitHub",
     "verifyEmail": "تحقق من بريدك الإلكتروني",
     "verifySent": "تم إرسال بريد التحقق الإلكتروني",
+    "verificationSent": "تم إرسال بريد التحقق! يرجى التحقق من صندوق الوارد.",
+    "completingLogin": "جاري إكمال تسجيل الدخول...",
     "resetSent": "إذا كان البريد موجوداً، تم إرسال رابط إعادة التعيين"
   },
   "profile": {
@@ -137,7 +153,18 @@
     "changePassword": "تغيير كلمة المرور",
     "currentPassword": "كلمة المرور الحالية",
     "newPassword": "كلمة المرور الجديدة",
-    "saved": "تم تحديث الملف الشخصي"
+    "saved": "تم تحديث الملف الشخصي",
+    "personalInfo": "المعلومات الشخصية",
+    "memberSince": "عضو منذ",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "phone": "رقم الهاتف",
+    "email": "البريد الإلكتروني",
+    "passwordChanged": "تم تغيير كلمة المرور بنجاح",
+    "passwordMinLength": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "passwordMismatch": "كلمتا المرور غير متطابقتين",
+    "passwordInfo": "قم بتحديث كلمة المرور الخاصة بك بانتظام للحفاظ على أمان حسابك."
   },
   "address": {
     "title": "عناويني",
@@ -155,16 +182,82 @@
     "default": "تعيين كافتراضي",
     "save": "حفظ العنوان"
   },
+  "addresses": {
+    "title": "عناويني",
+    "add": "إضافة عنوان",
+    "edit": "تعديل",
+    "empty": "لم تتم إضافة عناوين بعد",
+    "default": "افتراضي",
+    "setDefault": "تعيين كافتراضي",
+    "deleteTitle": "حذف العنوان",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا العنوان؟",
+    "street": "الشارع",
+    "building": "المبنى",
+    "floor": "الطابق",
+    "apartment": "الشقة",
+    "phone": "الهاتف",
+    "zone": "منطقة التوصيل",
+    "isDefault": "تعيين كعنوان افتراضي"
+  },
   "wishlist": {
     "title": "المفضلة",
     "empty": "قائمة المفضلة فارغة",
-    "browse": "تصفح القائمة"
+    "browse": "تصفح القائمة",
+    "browseMenu": "تصفح القائمة",
+    "removeTitle": "إزالة من المفضلة",
+    "removeConfirm": "هل أنت متأكد من إزالة هذا العنصر من المفضلة؟"
   },
   "notifications": {
     "title": "الإشعارات",
     "empty": "لا توجد إشعارات",
     "markAllRead": "تحديد الكل كمقروء",
-    "markRead": "تحديد كمقروء"
+    "markRead": "تحديد كمقروء",
+    "justNow": "الآن",
+    "minutesAgo_one": "منذ {{count}} دقيقة",
+    "minutesAgo_other": "منذ {{count}} دقيقة",
+    "hoursAgo_one": "منذ {{count}} ساعة",
+    "hoursAgo_other": "منذ {{count}} ساعة",
+    "daysAgo_one": "منذ {{count}} يوم",
+    "daysAgo_other": "منذ {{count}} يوم",
+    "unread": "غير مقروء"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "totalRevenue": "إجمالي الإيرادات",
+    "totalOrders": "إجمالي الطلبات",
+    "productsCount": "المنتجات",
+    "usersCount": "المستخدمين",
+    "revenuePerDay": "الإيرادات اليومية",
+    "topProducts": "أفضل المنتجات",
+    "orderStatus": "حالة الطلبات"
+  },
+  "users": {
+    "title": "المستخدمين",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "role": "الدور",
+    "status": "الحالة",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "noUsers": "لم يتم العثور على مستخدمين"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "updated": "تم تحديث الإعدادات بنجاح",
+    "restaurantInfo": "معلومات المطعم",
+    "nameEn": "الاسم (إنجليزي)",
+    "nameAr": "الاسم (عربي)",
+    "logo": "رابط الشعار",
+    "supportEmail": "البريد الإلكتروني للدعم",
+    "supportPhone": "رقم هاتف الدعم",
+    "workingHours": "ساعات العمل",
+    "socialLinks": "روابط التواصل الاجتماعي",
+    "facebookUrl": "رابط فيسبوك",
+    "instagramUrl": "رابط إنستغرام",
+    "twitterUrl": "رابط تويتر",
+    "tiktokUrl": "رابط تيك توك",
+    "aiSettings": "إعدادات الذكاء الاصطناعي",
+    "aiEnabled": "تفعيل المساعد الذكي"
   },
   "admin": {
     "dashboard": "لوحة التحكم",
@@ -177,7 +270,9 @@
     "faqs": "الأسئلة الشائعة",
     "settings": "الإعدادات",
     "auditLogs": "سجل التدقيق",
-    "analytics": "التحليلات"
+    "analytics": "التحليلات",
+    "knowledgeBase": "قاعدة المعرفة",
+    "admins": "المشرفين"
   },
   "common": {
     "save": "حفظ",
@@ -195,7 +290,15 @@
     "yes": "نعم",
     "no": "لا",
     "back": "رجوع",
-    "next": "التالي"
+    "next": "التالي",
+    "none": "لا شيء",
+    "required": "هذا الحقل مطلوب",
+    "saving": "جار الحفظ...",
+    "success": "تم بنجاح",
+    "actions": "الإجراءات",
+    "status": "الحالة",
+    "optional": "اختياري",
+    "name": "الاسم"
   },
   "footer": {
     "rights": "جميع الحقوق محفوظة",
@@ -207,6 +310,44 @@
   "chatbot": {
     "title": "المساعد الذكي",
     "placeholder": "اسأل عن قائمتنا...",
-    "welcome": "مرحباً! أنا المساعد الذكي. اسألني عن القائمة أو التوصيات أو معلومات المطعم!"
+    "welcome": "مرحباً! أنا المساعد الذكي. اسألني عن القائمة أو التوصيات أو معلومات المطعم!",
+    "inputPlaceholder": "اكتب رسالة...",
+    "open": "فتح الدردشة"
+  },
+  "knowledgeBase": {
+    "title": "قاعدة المعرفة",
+    "create": "إضافة مدخل",
+    "edit": "تعديل المدخل",
+    "delete": "حذف المدخل",
+    "titleField": "العنوان",
+    "content": "المحتوى",
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "noEntries": "لم يتم العثور على مدخلات في قاعدة المعرفة",
+    "deleteConfirm": "هل أنت متأكد من حذف هذا المدخل؟"
+  },
+  "admins": {
+    "title": "إدارة المشرفين",
+    "create": "إضافة مشرف",
+    "edit": "تعديل المشرف",
+    "delete": "حذف المشرف",
+    "firstName": "الاسم الأول",
+    "lastName": "الاسم الأخير",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "noAdmins": "لم يتم العثور على مشرفين",
+    "deleteConfirm": "هل أنت متأكد من إزالة هذا المشرف؟"
+  },
+  "notFound": {
+    "title": "404 - الصفحة غير موجودة",
+    "message": "الصفحة التي تبحث عنها غير موجودة.",
+    "goHome": "العودة إلى الرئيسية"
+  },
+  "orderTracking": {
+    "title": "تتبع الطلب",
+    "orderId": "رقم الطلب",
+    "status": "الحالة",
+    "timeline": "الجدول الزمني",
+    "noTracking": "لا توجد معلومات تتبع متاحة"
   }
 }

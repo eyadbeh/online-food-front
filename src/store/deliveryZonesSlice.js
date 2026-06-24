@@ -4,7 +4,7 @@ import { zonesApi } from '../services/api';
 export const fetchZones = createAsyncThunk('deliveryZones/fetchZones', async (params, { rejectWithValue }) => {
   try {
     const response = await zonesApi.list(params);
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

@@ -31,7 +31,7 @@ export const createCategory = createAsyncThunk('categories/createCategory', asyn
 export const updateCategory = createAsyncThunk('categories/updateCategory', async ({ id, data }, { rejectWithValue }) => {
   try {
     const response = await categoriesApi.update(id, data);
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

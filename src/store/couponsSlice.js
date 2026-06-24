@@ -4,7 +4,7 @@ import { couponsApi } from '../services/api';
 export const fetchCoupons = createAsyncThunk('coupons/fetchCoupons', async (params, { rejectWithValue }) => {
   try {
     const response = await couponsApi.list(params);
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

@@ -11,7 +11,10 @@ import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
+import StarIcon from '@mui/icons-material/Star';
+import StarBorderIcon from '@mui/icons-material/StarBorder';
 import { addressesApi, zonesApi } from '../../services/api';
+import { toast } from 'react-toastify';
 import Loading from '../../components/common/Loading';
 import EmptyState from '../../components/common/EmptyState';
 import ErrorState from '../../components/common/ErrorState';
@@ -106,6 +109,17 @@ export default function AddressesPage() {
     }
   };
 
+  const handleSetDefault = async (address) => {
+    try {
+      const id = address._id || address.id;
+      await addressesApi.setDefault(id);
+      toast.success(t('addresses.defaultSet'));
+      await loadAddresses();
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || t('common.error'));
+    }
+  };
+
   const handleDeleteConfirm = async () => {
     if (!deleteTarget) return;
     try {
@@ -161,6 +175,15 @@ export default function AddressesPage() {
                       <Chip label={zoneName} size="small" variant="outlined" sx={{ mt: 1 }} />
                     )}
                     <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
+                      {!address.isDefault && (
+                        <Button
+                          size="small"
+                          startIcon={<StarBorderIcon />}
+                          onClick={() => handleSetDefault(address)}
+                        >
+                          {t('addresses.setDefault')}
+                        </Button>
+                      )}
                       <Button
                         size="small"
                         startIcon={<EditIcon />}

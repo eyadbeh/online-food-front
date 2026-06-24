@@ -4,53 +4,51 @@ import { authApi } from '../services/api';
 export const loginUser = createAsyncThunk('auth/loginUser', async (data, { rejectWithValue }) => {
   try {
     const response = await authApi.login(data);
-    localStorage.setItem('accessToken', response.data.accessToken);
-    localStorage.setItem('refreshToken', response.data.refreshToken);
-    return response.data;
+    localStorage.setItem('accessToken', response.data.data.accessToken);
+    localStorage.setItem('refreshToken', response.data.data.refreshToken);
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const registerUser = createAsyncThunk('auth/registerUser', async (data, { rejectWithValue }) => {
   try {
     const response = await authApi.register(data);
-    localStorage.setItem('accessToken', response.data.accessToken);
-    localStorage.setItem('refreshToken', response.data.refreshToken);
-    return response.data;
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const googleLoginUser = createAsyncThunk('auth/googleLoginUser', async (idToken, { rejectWithValue }) => {
   try {
     const response = await authApi.googleLogin(idToken);
-    localStorage.setItem('accessToken', response.data.accessToken);
-    localStorage.setItem('refreshToken', response.data.refreshToken);
-    return response.data;
+    localStorage.setItem('accessToken', response.data.data.accessToken);
+    localStorage.setItem('refreshToken', response.data.data.refreshToken);
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const githubLoginUser = createAsyncThunk('auth/githubLoginUser', async (code, { rejectWithValue }) => {
   try {
     const response = await authApi.githubLogin(code);
-    localStorage.setItem('accessToken', response.data.accessToken);
-    localStorage.setItem('refreshToken', response.data.refreshToken);
-    return response.data;
+    localStorage.setItem('accessToken', response.data.data.accessToken);
+    localStorage.setItem('refreshToken', response.data.data.refreshToken);
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const fetchMe = createAsyncThunk('auth/fetchMe', async (_, { rejectWithValue }) => {
   try {
     const response = await authApi.getMe();
-    return response.data;
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
@@ -69,36 +67,36 @@ export const logoutUser = createAsyncThunk('auth/logoutUser', async (_, { getSta
 export const updateUserRole = createAsyncThunk('auth/updateUserRole', async ({ userId, role }, { rejectWithValue }) => {
   try {
     const response = await authApi.updateRole(userId, role);
-    return response.data;
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const verifyEmailUser = createAsyncThunk('auth/verifyEmailUser', async (token, { rejectWithValue }) => {
   try {
     const response = await authApi.verifyEmail(token);
-    return response.data;
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const forgotPasswordUser = createAsyncThunk('auth/forgotPasswordUser', async (email, { rejectWithValue }) => {
   try {
     const response = await authApi.forgotPassword(email);
-    return response.data;
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
 export const resetPasswordUser = createAsyncThunk('auth/resetPasswordUser', async (data, { rejectWithValue }) => {
   try {
     const response = await authApi.resetPassword(data);
-    return response.data;
+    return response.data.data;
   } catch (error) {
-    return rejectWithValue(error.response?.data || error.message);
+    return rejectWithValue(error.response?.data?.message || error.message);
   }
 });
 
@@ -134,12 +132,8 @@ const authSlice = createSlice({
         state.loading = true;
         state.error = null;
       })
-      .addCase(registerUser.fulfilled, (state, action) => {
+      .addCase(registerUser.fulfilled, (state) => {
         state.loading = false;
-        state.user = action.payload.user || action.payload;
-        state.accessToken = action.payload.accessToken;
-        state.refreshToken = action.payload.refreshToken;
-        state.isAuthenticated = true;
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;

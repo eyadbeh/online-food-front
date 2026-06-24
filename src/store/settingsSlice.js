@@ -4,7 +4,7 @@ import { settingsApi } from '../services/api';
 export const fetchSettings = createAsyncThunk('settings/fetchSettings', async (_, { rejectWithValue }) => {
   try {
     const response = await settingsApi.get();
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

@@ -13,9 +13,10 @@ import FavoriteIcon from '@mui/icons-material/Favorite'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import { fetchProductById } from '../../store/productsSlice'
-import { fetchReviews, createReview } from '../../store/reviewsSlice'
 import { addToCart } from '../../store/cartSlice'
 import { addToWishlist, removeFromWishlist, fetchWishlist } from '../../store/wishlistSlice'
+import { reviewsApi, ordersApi } from '../../services/api'
+import { toast } from 'react-toastify'
 import Loading from '../../components/common/Loading'
 import EmptyState from '../../components/common/EmptyState'
 import ErrorState from '../../components/common/ErrorState'
@@ -27,12 +28,17 @@ export default function ProductDetailPage() {
   const { id } = useParams()
 
   const { selectedProduct: product, loading: prodLoading, error: prodError } = useSelector((state) => state.products)
-  const { items: reviews, loading: revLoading, error: revError } = useSelector((state) => state.reviews)
   const { products: wishlist } = useSelector((state) => state.wishlist)
   const { isAuthenticated } = useSelector((state) => state.auth)
 
   const [quantity, setQuantity] = useState(1)
   const [addingToCart, setAddingToCart] = useState(false)
+  const [reviews, setReviews] = useState([])
+  const [revLoading, setRevLoading] = useState(true)
+  const [revError, setRevError] = useState(null)
+  const [hasOrderedProduct, setHasOrderedProduct] = useState(false)
+  const [checkingOrder, setCheckingOrder] = useState(true)
+  const [submittingReview, setSubmittingReview] = useState(false)
 
   const isInWishlist = Array.isArray(wishlist) && wishlist.some(
     (item) => (item._id || item.product?._id || item.product?.id || item.id) === id
@@ -44,11 +50,45 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     dispatch(fetchProductById(id))
-    dispatch(fetchReviews({ product: id }))
     if (isAuthenticated) {
       dispatch(fetchWishlist())
+      checkHasOrderedProduct()
     }
+    loadReviews()
   }, [dispatch, id, isAuthenticated])
+
+  const checkHasOrderedProduct = async () => {
+    setCheckingOrder(true)
+    try {
+      const res = await ordersApi.getMyOrders({ limit: 100 })
+      const orders = res.data?.orders || res.data?.items || res.data || []
+      const hasOrdered = Array.isArray(orders) && orders.some((order) =>
+        order.items?.some((item) => {
+          const itemProductId = item.product?._id || item.product?.id || item.productId || item.product
+          return itemProductId === id
+        })
+      )
+      setHasOrderedProduct(hasOrdered)
+    } catch {
+      setHasOrderedProduct(false)
+    } finally {
+      setCheckingOrder(false)
+    }
+  }
+
+  const loadReviews = async () => {
+    setRevLoading(true)
+    setRevError(null)
+    try {
+      const res = await reviewsApi.getByProduct(id)
+      const reviewsData = res.data?.data?.reviews || res.data?.reviews || res.data?.data || []
+      setReviews(Array.isArray(reviewsData) ? reviewsData : [])
+    } catch (err) {
+      setRevError(err.response?.data?.message || err.response?.data || err.message || t('common.error'))
+    } finally {
+      setRevLoading(false)
+    }
+  }
 
   const handleAddToCart = async () => {
     setAddingToCart(true)
@@ -65,8 +105,20 @@ export default function ProductDetailPage() {
   }
 
   const onSubmitReview = async (data) => {
-    await dispatch(createReview({ product: id, ...data }))
-    reset({ rating: 5, comment: '' })
+    setSubmittingReview(true)
+    try {
+      const res = await reviewsApi.create({ product: id, ...data })
+      const newReview = res.data?.data?.review || res.data?.review || res.data?.data
+      if (newReview) {
+        setReviews((prev) => [newReview, ...prev])
+      }
+      toast.success(t('product.reviewSubmitted'))
+      reset({ rating: 5, comment: '' })
+    } catch (err) {
+      toast.error(err.response?.data?.message || err.message || t('common.error'))
+    } finally {
+      setSubmittingReview(false)
+    }
   }
 
   const getLocalized = (obj) => {
@@ -188,7 +240,7 @@ export default function ProductDetailPage() {
       <Typography variant="h5" gutterBottom>{t('product.reviews')}</Typography>
 
       {revLoading && <Loading />}
-      {revError && <ErrorState message={revError} onRetry={() => dispatch(fetchReviews({ product: id }))} />}
+      {revError && <ErrorState message={revError} onRetry={loadReviews} />}
 
       {!revLoading && !revError && reviews.length === 0 && (
         <EmptyState message={t('product.noReviews')} />
@@ -217,7 +269,7 @@ export default function ProductDetailPage() {
         </Stack>
       )}
 
-      {isAuthenticated && (
+      {isAuthenticated && (hasOrderedProduct || !checkingOrder) && (
         <Box sx={{ maxWidth: 500 }}>
           <Typography variant="h6" gutterBottom>{t('product.addReview')}</Typography>
           <form onSubmit={handleSubmit(onSubmitReview)}>

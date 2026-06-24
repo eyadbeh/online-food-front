@@ -23,10 +23,11 @@ const baseTheme = {
   },
 };
 
-export const lightTheme = createTheme(baseTheme);
+export const lightTheme = (lang) => createTheme({ ...baseTheme, direction: lang === 'ar' ? 'rtl' : 'ltr' });
 
-export const darkTheme = createTheme({
+export const darkTheme = (lang) => createTheme({
   ...baseTheme,
+  direction: lang === 'ar' ? 'rtl' : 'ltr',
   palette: {
     ...baseTheme.palette,
     mode: 'dark',
@@ -34,6 +35,6 @@ export const darkTheme = createTheme({
   },
 });
 
-export const getTheme = (mode) => (mode === 'dark' ? darkTheme : lightTheme);
+export const getTheme = (mode, lang = 'en') => (mode === 'dark' ? darkTheme(lang) : lightTheme(lang));
 
 export const getDirection = (lang) => (lang === 'ar' ? 'rtl' : 'ltr');

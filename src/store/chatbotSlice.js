@@ -4,7 +4,7 @@ import { aiApi } from '../services/api';
 export const sendChatMessage = createAsyncThunk('chatbot/sendChatMessage', async (message, { rejectWithValue }) => {
   try {
     const response = await aiApi.chat(message);
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

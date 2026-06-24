@@ -11,13 +11,13 @@ import {
   ListItemText,
 } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
-import { addressesApi } from '../../services/api'
+import { addressesApi, checkoutApi } from '../../services/api'
 import { fetchCart } from '../../store/cartSlice'
 import { createOrder } from '../../store/ordersSlice'
 import Loading from '../../components/common/Loading'
 import ErrorState from '../../components/common/ErrorState'
 
-const steps = ['checkout.address', 'checkout.payment', 'checkout.coupon', 'checkout.review']
+const steps = ['checkout.address', 'checkout.payment', 'checkout.coupon', 'checkout.validate', 'checkout.review']
 
 export default function CheckoutPage() {
   const { t, i18n } = useTranslation()
@@ -38,14 +38,17 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState(null)
   const [addressDialogOpen, setAddressDialogOpen] = useState(false)
   const [orderError, setOrderError] = useState(null)
+  const [validatedTotals, setValidatedTotals] = useState(null)
+  const [validating, setValidating] = useState(false)
+  const [validationError, setValidationError] = useState(null)
 
-  const deliveryFee = subtotal >= 50 ? 0 : 5.99
-  const discount = appliedCoupon
+  const deliveryFee = validatedTotals?.deliveryFee ?? (subtotal >= 50 ? 0 : 5.99)
+  const discount = validatedTotals?.discount ?? (appliedCoupon
     ? (appliedCoupon.type === 'percentage'
       ? (subtotal * appliedCoupon.value) / 100
       : appliedCoupon.value)
-    : 0
-  const total = subtotal + deliveryFee - discount
+    : 0)
+  const total = validatedTotals?.total ?? (subtotal + deliveryFee - discount)
 
   const { register, handleSubmit, reset, formState: { errors: addrErrors } } = useForm()
 
@@ -59,7 +62,7 @@ export default function CheckoutPage() {
     setAddressesError(null)
     try {
       const res = await addressesApi.getAll()
-      const list = res.data?.addresses || res.data || []
+      const list = res.data?.data?.addresses || res.data?.data || []
       setAddresses(list)
       if (list.length > 0 && !selectedAddress) {
         const defaultAddr = list.find((a) => a.isDefault) || list[0]
@@ -78,7 +81,7 @@ export default function CheckoutPage() {
     try {
       const { couponsApi } = await import('../../services/api')
       const res = await couponsApi.list({ code: couponCode.trim() })
-      const couponData = res.data?.coupons?.[0] || res.data?.[0]
+      const couponData = res.data?.data?.coupons?.[0] || res.data?.data?.[0]
       if (couponData) {
         setAppliedCoupon(couponData)
         setCouponError(null)
@@ -101,28 +104,44 @@ export default function CheckoutPage() {
     }
   }
 
+  const handleValidate = async () => {
+    setValidating(true)
+    setValidationError(null)
+    try {
+      const res = await checkoutApi.validate({
+        addressId: selectedAddress,
+        ...(appliedCoupon && { couponCode: appliedCoupon.code || appliedCoupon.couponCode }),
+      })
+      setValidatedTotals(res.data?.data || res.data)
+      setActiveStep((prev) => Math.min(prev + 1, steps.length - 1))
+    } catch (err) {
+      setValidationError(err.response?.data?.message || err.response?.data || err.message || t('common.error'))
+    } finally {
+      setValidating(false)
+    }
+  }
+
   const handlePlaceOrder = async () => {
     setOrderError(null)
     const payload = {
-      address: selectedAddress,
+      addressId: selectedAddress,
       paymentMethod,
-      items: cartItems.map((item) => ({
-        product: item.product?._id || item.product?.id || item.productId,
-        quantity: item.quantity || 1,
-        unitPrice: item.product?.discountedPrice || item.product?.price || item.price || 0,
-      })),
-      subtotal,
-      deliveryFee,
-      discount,
-      total,
-      ...(appliedCoupon && { coupon: appliedCoupon._id || appliedCoupon.id }),
+      ...(appliedCoupon && { couponCode: appliedCoupon.code || appliedCoupon.couponCode }),
     }
 
     try {
       const result = await dispatch(createOrder(payload)).unwrap()
       const order = result?.order || result
-      if (paymentMethod === 'paymob' && order?.checkoutUrl) {
-        window.location.href = order.checkoutUrl
+      if (paymentMethod === 'paymob') {
+        if (order?.checkoutUrl) {
+          window.location.href = order.checkoutUrl
+        } else if (order?.paymentUrl) {
+          window.location.href = order.paymentUrl
+        } else if (order?.url) {
+          window.location.href = order.url
+        } else {
+          navigate('/account/orders')
+        }
       } else {
         navigate('/account/orders')
       }
@@ -247,6 +266,38 @@ export default function CheckoutPage() {
     </Box>
   )
 
+  const renderValidateStep = () => (
+    <Box>
+      <Typography variant="h6" gutterBottom>{t('checkout.validate')}</Typography>
+      {validationError && <Alert severity="error" sx={{ mb: 2 }}>{validationError}</Alert>}
+      {validatedTotals ? (
+        <Stack spacing={1}>
+          <Stack direction="row" justifyContent="space-between">
+            <Typography>{t('cart.subtotal')}</Typography>
+            <Typography>${(validatedTotals.subtotal ?? subtotal).toFixed(2)}</Typography>
+          </Stack>
+          <Stack direction="row" justifyContent="space-between">
+            <Typography>{t('cart.deliveryFee')}</Typography>
+            <Typography>{(validatedTotals.deliveryFee ?? deliveryFee) === 0 ? 'Free' : `$${(validatedTotals.deliveryFee ?? deliveryFee).toFixed(2)}`}</Typography>
+          </Stack>
+          {(validatedTotals.discount ?? discount) > 0 && (
+            <Stack direction="row" justifyContent="space-between">
+              <Typography color="success.main">Discount</Typography>
+              <Typography color="success.main">-${(validatedTotals.discount ?? discount).toFixed(2)}</Typography>
+            </Stack>
+          )}
+          <Divider />
+          <Stack direction="row" justifyContent="space-between">
+            <Typography variant="h6">{t('cart.total')}</Typography>
+            <Typography variant="h6" color="primary" fontWeight={700}>${(validatedTotals.total ?? total).toFixed(2)}</Typography>
+          </Stack>
+        </Stack>
+      ) : (
+        <Typography color="text.secondary">{t('checkout.validateClick')}</Typography>
+      )}
+    </Box>
+  )
+
   const renderReviewStep = () => (
     <Box>
       <Typography variant="h6" gutterBottom>{t('checkout.review')}</Typography>
@@ -307,7 +358,8 @@ export default function CheckoutPage() {
         {activeStep === 0 && renderAddressStep()}
         {activeStep === 1 && renderPaymentStep()}
         {activeStep === 2 && renderCouponStep()}
-        {activeStep === 3 && renderReviewStep()}
+        {activeStep === 3 && renderValidateStep()}
+        {activeStep === 4 && renderReviewStep()}
       </Card>
 
       {orderError && <Alert severity="error" sx={{ mb: 2 }}>{orderError}</Alert>}
@@ -316,7 +368,11 @@ export default function CheckoutPage() {
         <Button disabled={activeStep === 0} onClick={handleBack}>
           {t('common.back')}
         </Button>
-        {activeStep < steps.length - 1 ? (
+        {activeStep === 3 ? (
+          <Button variant="contained" onClick={handleValidate} disabled={validating}>
+            {validating ? t('common.loading') : t('checkout.validate')}
+          </Button>
+        ) : activeStep < steps.length - 1 ? (
           <Button variant="contained" onClick={handleNext}>
             {t('common.next')}
           </Button>

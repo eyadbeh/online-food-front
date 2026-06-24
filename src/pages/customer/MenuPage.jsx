@@ -4,7 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   Box, Container, Typography, TextField, Chip, Select, MenuItem, FormControl,
-  InputLabel, Grid, Card, CardMedia, CardContent, CardActions, Button, Pagination,
+  InputLabel, Grid, Card, CardActionArea, CardMedia, CardContent, CardActions, Button, Pagination,
   Rating, Stack,
 } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
@@ -43,11 +43,13 @@ export default function MenuPage() {
     return () => clearTimeout(timer)
   }, [search])
 
+  const sortMap = { priceLow: 'price', priceHigh: '-price', rating: '-averageRating', newest: '-createdAt' }
+
   useEffect(() => {
     const params = {}
     if (debouncedSearch) params.search = debouncedSearch
     if (selectedCategory) params.category = selectedCategory
-    if (sort !== 'default') params.sort = sort
+    if (sort !== 'default') params.sort = sortMap[sort] || sort
     params.page = currentPage
     dispatch(fetchProducts(params))
   }, [dispatch, debouncedSearch, selectedCategory, sort, currentPage])
@@ -84,7 +86,7 @@ export default function MenuPage() {
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder={t('menu.search')}
-        InputProps={{ startAdornment: <SearchIcon sx={{ mr: 1, color: 'text.secondary' }} /> }}
+        slotProps={{ input: { startAdornment: <SearchIcon sx={{ mr: 1, color: 'text.secondary' }} /> } }}
         sx={{ mb: 3 }}
       />
 
@@ -128,7 +130,7 @@ export default function MenuPage() {
                     )}
                     <CardContent sx={{ flexGrow: 1 }}>
                       <Typography variant="h6" noWrap>{getLocalized(product.name)}</Typography>
-                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1 }}>
+                      <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mt: 1 }}>
                         {product.discountedPrice ? (
                           <>
                             <Typography variant="h6" color="primary" fontWeight={700}>${product.discountedPrice}</Typography>
@@ -159,7 +161,7 @@ export default function MenuPage() {
           </Grid>
 
           {totalPages > 1 && (
-            <Box display="flex" justifyContent="center" sx={{ mt: 4 }}>
+            <Box sx={{ display: 'flex', justifyContent: 'center', mt: 4 }}>
               <Pagination
                 count={totalPages}
                 page={currentPage}

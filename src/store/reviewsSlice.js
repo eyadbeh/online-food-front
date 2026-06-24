@@ -4,7 +4,7 @@ import { reviewsApi } from '../services/api';
 export const fetchReviews = createAsyncThunk('reviews/fetchReviews', async (params, { rejectWithValue }) => {
   try {
     const response = await reviewsApi.list(params);
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

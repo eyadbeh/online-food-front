@@ -4,7 +4,7 @@ import { wishlistApi } from '../services/api';
 export const fetchWishlist = createAsyncThunk('wishlist/fetchWishlist', async (_, { rejectWithValue }) => {
   try {
     const response = await wishlistApi.get();
-    return response.data;
+    return response.data.data;
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }
@@ -22,7 +22,7 @@ export const addToWishlist = createAsyncThunk('wishlist/addToWishlist', async (p
 export const removeFromWishlist = createAsyncThunk('wishlist/removeFromWishlist', async (productId, { rejectWithValue }) => {
   try {
     const response = await wishlistApi.removeProduct(productId);
-    return { productId, data: response.data };
+    return { productId, data: response.data.data };
   } catch (error) {
     return rejectWithValue(error.response?.data || error.message);
   }

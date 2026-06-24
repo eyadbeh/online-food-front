@@ -13,6 +13,8 @@ import settingsReducer from './settingsSlice';
 import couponsReducer from './couponsSlice';
 import deliveryZonesReducer from './deliveryZonesSlice';
 import reviewsReducer from './reviewsSlice';
+import faqsReducer from './faqsSlice';
+import auditLogReducer from './auditLogSlice';
 
 const store = configureStore({
   reducer: {
@@ -30,6 +32,8 @@ const store = configureStore({
     coupons: couponsReducer,
     deliveryZones: deliveryZonesReducer,
     reviews: reviewsReducer,
+    faqs: faqsReducer,
+    auditLog: auditLogReducer,
   },
 });
 

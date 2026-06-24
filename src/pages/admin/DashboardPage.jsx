@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { Grid, Card, CardContent, Typography, Box } from '@mui/material';
 import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend,
 } from 'recharts';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import ReceiptIcon from '@mui/icons-material/Receipt';
@@ -12,6 +12,7 @@ import PeopleIcon from '@mui/icons-material/People';
 import Loading from '../../components/common/Loading';
 import ErrorState from '../../components/common/ErrorState';
 import { fetchSummary, fetchRevenuePerDay, fetchTopProducts } from '../../store/analyticsSlice';
+import { dashboardApi } from '../../services/api';
 
 export default function DashboardPage() {
   const { t } = useTranslation();
@@ -24,6 +25,9 @@ export default function DashboardPage() {
   const [revenueError, setRevenueError] = useState(null);
   const [productsLoading, setProductsLoading] = useState(true);
   const [productsError, setProductsError] = useState(null);
+  const [statusBreakdown, setStatusBreakdown] = useState([]);
+  const [statusLoading, setStatusLoading] = useState(true);
+  const [statusError, setStatusError] = useState(null);
 
   useEffect(() => {
     dispatch(fetchSummary())
@@ -47,7 +51,22 @@ export default function DashboardPage() {
         setProductsError(typeof err === 'string' ? err : err?.message || t('common.error'));
         setProductsLoading(false);
       });
+    fetchStatusBreakdown();
   }, [dispatch, t]);
+
+  const fetchStatusBreakdown = async () => {
+    setStatusLoading(true);
+    setStatusError(null);
+    try {
+      const res = await dashboardApi.getOrderStatusBreakdown();
+      const data = res.data?.data || res.data;
+      setStatusBreakdown(Array.isArray(data) ? data : []);
+    } catch (err) {
+      setStatusError(typeof err === 'string' ? err : err?.message || t('common.error'));
+    } finally {
+      setStatusLoading(false);
+    }
+  };
 
   const summaryCards = [
     { label: t('dashboard.totalRevenue'), value: summary?.totalRevenue, icon: AttachMoneyIcon, color: '#4caf50' },
@@ -164,6 +183,34 @@ export default function DashboardPage() {
                     <Tooltip />
                     <Bar dataKey="totalQuantity" fill="#ff9800" />
                   </BarChart>
+                </ResponsiveContainer>
+              )}
+            </CardContent>
+          </Card>
+        </Grid>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Card>
+            <CardContent>
+              <Typography variant="h6" gutterBottom>
+                {t('dashboard.orderStatus')}
+              </Typography>
+              {statusLoading ? (
+                <Loading />
+              ) : statusError ? (
+                <ErrorState message={statusError} onRetry={fetchStatusBreakdown} />
+              ) : statusBreakdown.length === 0 ? (
+                <Typography color="text.secondary">{t('common.noData')}</Typography>
+              ) : (
+                <ResponsiveContainer width="100%" height={300}>
+                  <PieChart>
+                    <Pie data={statusBreakdown} dataKey="count" nameKey="_id" cx="50%" cy="50%" outerRadius={100} label>
+                      {statusBreakdown.map((entry, index) => (
+                        <Cell key={index} fill={['#2196f3', '#4caf50', '#ff9800', '#f44336', '#9c27b0', '#00bcd4', '#ff5722', '#607d8b'][index % 8]} />
+                      ))}
+                    </Pie>
+                    <Tooltip />
+                    <Legend />
+                  </PieChart>
                 </ResponsiveContainer>
               )}
             </CardContent>
